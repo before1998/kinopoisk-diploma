@@ -76,7 +76,7 @@ class TestKinopoiskAPI:
             assert len(data["items"]) > 0, "Список фильмов пуст"
 
         with allure.step("Проверка рейтинга каждого фильма"):
-            for film in data["items"][:5]:
+            for film in data["items"][:5]:  # Проверяем первые 5
                 if film.get("ratingKinopoisk") is not None:
                     assert film["ratingKinopoisk"] >= 8, \
                         f"Рейтинг фильма {film.get('nameRu')} меньше 8: {film['ratingKinopoisk']}"
@@ -98,24 +98,27 @@ class TestKinopoiskAPI:
                 f"Ожидался 401 или 403, получен {response.status_code}"
 
     @allure.story("Негативные тесты")
-    @allure.title("Негативный тест: поиск с пустым параметром keyword")
+    @allure.title("Негативный тест: поиск с пустым параметром keyword (выявление бага)")
     @pytest.mark.api
+    @pytest.mark.xfail(reason="BUG-001: API возвращает 200 вместо 400 при пустом keyword")
     def test_empty_keyword(self, api_client: requests.Session) -> None:
-        """Проверка обработки пустого параметра keyword (известный баг API)"""
+        """
+        Проверка обработки пустого параметра keyword.
+        Ожидаемый результат: 400 Bad Request.
+        Фактический: 200 OK (подтверждённый баг BUG-001).
+        Маркер xfail показывает, что тест ожидаемо падает из-за известного бага.
+        """
         with allure.step("Отправка GET-запроса с пустым keyword"):
             response = api_client.get(
                 f"{api_client.base_url}/api/v2.1/films/search-by-keyword",
                 params={"keyword": ""}
             )
 
-        with allure.step("Проверка статус-кода (API возвращает 200 вместо 400 - задокументированный баг)"):
-            assert response.status_code == 200, \
-                f"Ожидался 200 (известный баг API), получен {response.status_code}"
-
-        with allure.step("Проверка структуры ответа"):
-            data = response.json()
-            assert "films" in data, "В ответе отсутствует поле 'films'"
+        with allure.step("Проверка статус-кода 400 (ожидаемый, но баг возвращает 200)"):
+            assert response.status_code == 400, \
+                f"BUG-001 подтверждён: ожидался 400, получен {response.status_code}"
 
 
 if __name__ == "__main__":
     pytest.main(["-v", "--alluredir=allure-results", __file__])
+    

@@ -1,7 +1,6 @@
 ﻿{
   "api": {
-    "base_url": "https://kinopoiskapiunofficial.tech",
-    "api_key": "7bed6437-1a43-4a31-a78b-7dbf79b34dd2"
+    "base_url": "https://kinopoiskapiunofficial.tech"
   },
   "ui": {
     "base_url": "https://www.kinopoisk.ru",
