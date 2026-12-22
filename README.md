@@ -1,30 +1,19 @@
-# Дипломный проект: Тестирование Kinopoisk API Unofficial
+# Тестирование Kinopoisk API Unofficial
 
-## Описание проекта
-Автоматизированное тестирование сервиса Kinopoisk API Unofficial (kinopoiskapiunofficial.tech).
-Проект включает API и UI тесты с использованием Python, pytest, Selenium и Allure.
+Документация: https://romamitchikskypro.yonote.ru/share/f1a5ffe5-0737-4339-9660-cecac190fe91
 
-## Стек технологий
-- Python 3.15
-- pytest 7.4.3
-- requests 2.31.0
-- selenium 4.15.2
-- allure-pytest 2.13.2
+## Установка
+pip install -r requirements.txt
 
-## Структура проекта
-kinopoisk-diploma/
-├── config.json # Конфигурация (URL, API ключ)
-├── conftest.py # Фикстуры pytest
-├── pytest.ini # Конфигурация pytest
-├── requirements.txt # Зависимости
-├── pages/ # Page Object модели
-│ ├── base_page.py
-│ ├── search_page.py
-│ └── film_card_page.py
-├── tests/
-│ ├── api/
-│ │ └── test_api.py # API тесты
-│ └── ui/
-│ └── test_ui.py # UI тесты
-└── postman/
-└── Kinopoisk Diploma.postman_collection.json # Коллекция Postman
+## Настройка
+Создайте файл .env:
+API_KEY=ваш_ключ
+BASE_URL=https://kinopoiskapiunofficial.tech
+
+## Запуск тестов
+pytest -v --alluredir=allure-results
+
+## Отчёт Allure
+allure serve allure-results
+
+Автор: before1998
