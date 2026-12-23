@@ -1,0 +1,342 @@
+{
+  "info": {
+    "_postman_id": "f06e1074-208a-4b42-ad71-2b21fb48b3d9",
+    "name": "Kinopoisk Diploma",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56228184",
+    "_collection_link": "https://go.postman.co/collection/56228184-f06e1074-208a-4b42-ad71-2b21fb48b3d9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Поиск фильма по ключевому слову (ПОЗИТИВНЫЙ)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус-код 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Ответ содержит массив films\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"films\");",
+              "    pm.expect(jsonData.films.length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v2.1/films/search-by-keyword?keyword=Интерстеллар",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v2.1",
+            "films",
+            "search-by-keyword"
+          ],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "Интерстеллар"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Получение деталей фильма по ID (ПОЗИТИВНЫЙ)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус-код 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Ответ содержит kinopoiskId\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"kinopoiskId\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v2.2/films/{{filmId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v2.2",
+            "films",
+            "{{filmId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Фильтрация фильмов по рейтингу (ПОЗИТИВНЫЙ)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус-код 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Ответ содержит массив items\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"items\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v2.2/films?ratingFrom=8&ratingTo=10&type=FILM&page=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v2.2",
+            "films"
+          ],
+          "query": [
+            {
+              "key": "ratingFrom",
+              "value": "8"
+            },
+            {
+              "key": "ratingTo",
+              "value": "10"
+            },
+            {
+              "key": "type",
+              "value": "FILM"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Запрос с невалидным API-ключом (НЕГАТИВНЫЙ)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Статус-код 401 или 403 (отказ в доступе)\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([401, 403]);",
+              "});",
+              "",
+              "pm.test(\"Ответ содержит поле message\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"message\");",
+              "});",
+              "",
+              "pm.test(\"Сообщение об ошибке не пустое\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.message).to.be.a(\"string\");",
+              "    pm.expect(jsonData.message.length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "invalid_key_123"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "pm.test(\"Status code is 401 or 403\", function () {\r\n    pm.expect(pm.response.code).to.be.oneOf([401, 403]);\r\n});",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v2.1/films/search-by-keyword?keyword=Тест",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v2.1",
+            "films",
+            "search-by-keyword"
+          ],
+          "query": [
+            {
+              "key": "keyword",
+              "value": "Тест"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Поиск с пустым параметром (НЕГАТИВНЫЙ)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"BUG-001: API возвращает 200 вместо 400\", function () {",
+              "    pm.expect(pm.response.code).to.equal(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v2.1/films/search-by-keyword?keyword=",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v2.1",
+            "films",
+            "search-by-keyword"
+          ],
+          "query": [
+            {
+              "key": "keyword",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://kinopoiskapiunofficial.tech"
+    },
+    {
+      "key": "api_key",
+      "value": "7bed6437-1a43-4a31-a78b-7dbf79b34dd2"
+    },
+    {
+      "key": "filmId",
+      "value": "258687"
+    }
+  ]
+}
